@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: live-events
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+
+app:
+  external-api:
+    base-url: ${EXTERNAL_API_BASE_URL:http://localhost:8081}
+    timeout: 2s
+    max-retries: 2
+    backoff: 200ms
+  polling:
+    interval: 10s
+  kafka:
+    topic: ${KAFKA_TOPIC:live-scores}
+    publish-timeout: 2s
+    max-retries: 3
+    backoff: 200ms
+
+logging:
+  level:
+    root: INFO
+    com.sporty: INFO

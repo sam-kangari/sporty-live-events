@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/scores/[^/]+"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "eventId": "{{request.pathSegments.[1]}}",
+      "currentScore": "0:0"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}
